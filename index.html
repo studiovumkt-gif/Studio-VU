@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio VU · Marcas con dirección</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Studio VU · Marcas con dirección">
+<meta property="og:description" content="Estudio integral de marketing. Estrategia, creatividad, tecnología y análisis.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="description" content="Studio VU es un estudio integral de marketing. Estrategia, creatividad, tecnología y análisis para construir marcas con identidad y negocios con objetivos claros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Una sola página, oscura por decisión de marca (Manual v1.1): franja de degradado como hilo conductor,
+   titulares en Montserrat, texto en Manrope, contenido en columna de 1120px. */
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0D; --panel:#131118; --panel2:#1A1622;
+  --v1:#6A3FD1; --v2:#9B78D1; --coral:#F15B43;
+  --fg:#F4F0F8; --body:#D9D3E3; --muted:#ADA6BC; --dim:#7E778C;
+  --line:rgba(155,120,209,.22);
+  --grad:linear-gradient(90deg,#6A3FD1 0%,#9B78D1 48%,#F15B43 100%);
+  --f-display:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--v2);outline-offset:3px;border-radius:6px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
+@media (max-width:480px){.wrap{padding-left:max(18px, env(safe-area-inset-left, 0px));padding-right:max(18px, env(safe-area-inset-right, 0px))}}
+
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--v2);display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--grad)}
+h1,h2,h3{font-family:var(--f-display);color:var(--fg);margin:0;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.015em}
+p{margin:0}
+
+/* ---------- Header ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:30;background:rgba(11,11,13,.92)}
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:20;background:rgba(11,11,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:26px;width:auto}
+.brand span{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.32em;color:var(--fg)}
+.brand b{font-weight:800}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font-family:var(--f-display);font-weight:500;font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:14px 26px;transition:transform .2s, box-shadow .2s, background .2s;cursor:pointer;border:0}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 8px 30px -10px rgba(106,63,209,.8)}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(241,91,67,.6)}
+.btn-ghost{color:var(--fg);border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--v2);background:rgba(155,120,209,.08)}
+.nav .btn{padding:10px 20px;font-size:14px;color:#fff}
+@media (max-width:820px){.nav a:not(.btn){display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding-block:clamp(64px,10vw,120px) clamp(72px,10vw,128px)}
+.hero .glow{position:absolute;border-radius:50%;pointer-events:none}
+.hero .glow.a{width:760px;height:760px;right:-200px;top:-200px;background:radial-gradient(closest-side,rgba(106,63,209,.42),rgba(106,63,209,.22) 35%,rgba(106,63,209,.07) 65%,rgba(106,63,209,0))}
+.hero .glow.b{width:560px;height:560px;right:60px;bottom:-260px;background:radial-gradient(closest-side,rgba(241,91,67,.26),rgba(241,91,67,.13) 35%,rgba(241,91,67,.04) 65%,rgba(241,91,67,0))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.03em}
+.hero h1 .g{display:inline-block;padding-bottom:.08em}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--body);max-width:34ch;margin-top:28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero .mark{position:relative}
+.hero .mark img{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(106,63,209,.35));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:56px}
+.hero .tags span{font-family:var(--f-display);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border:1px solid var(--line);border-radius:999px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero .mark{order:-1;max-width:300px}
+}
+
+/* ---------- Secciones ---------- */
+section.block{padding-block:clamp(72px,9vw,112px);border-top:1px solid var(--line)}
+
+/* Quiénes somos */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.about .text{display:grid;gap:22px;font-size:19px;line-height:1.65;max-width:60ch}
+.about .text > p:first-child{color:var(--fg);font-size:clamp(21px,2vw,25px);line-height:1.5;font-family:var(--f-display);font-weight:500}
+.about .modes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.about .modes span{font-family:var(--f-display);font-weight:600;font-size:14px;padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
+.about .small{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* Servicios */
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.svc-head p{max-width:42ch;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.svc article{background:var(--bg);padding:34px 30px 36px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;transition:background .3s}
+.svc article::after{content:"";position:absolute;left:30px;right:30px;bottom:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.svc article:hover{background:var(--panel)}
+.svc article:hover::after{transform:scaleX(1)}
+.svc .code{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.3em;color:var(--coral)}
+.svc h3{font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.005em}
+.svc p{color:var(--muted);font-size:16px;line-height:1.6}
+@media (max-width:900px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}}
+
+/* Cómo trabajamos */
+.how-head{max-width:640px;margin-bottom:52px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--grad);opacity:.5}
+.step{position:relative;display:grid;gap:14px;min-width:0;align-content:start}
+.step .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid transparent;background-image:linear-gradient(var(--bg),var(--bg)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:17px;color:var(--fg)}
+.step h3{font-weight:800;font-size:15px;letter-spacing:.3em;margin-top:10px}
+.step p{color:var(--muted);font-size:16px;max-width:30ch}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr;gap:34px}
+  .steps::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,#6A3FD1,#9B78D1,#F15B43)}
+  .step{grid-template-columns:56px 1fr;column-gap:22px}
+  .step .dot{grid-row:span 2}
+  .step h3{margin-top:6px}
+}
+
+/* Contacto */
+.contact{position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(106,63,209,.22),rgba(241,91,67,.10) 70%),var(--panel);padding:clamp(36px,6vw,72px)}
+.contact::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;top:-160px;background:radial-gradient(closest-side,rgba(155,120,209,.3),rgba(155,120,209,0));pointer-events:none}
+.contact .grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.025em}
+.contact .lead{margin-top:20px;font-size:19px;max-width:40ch}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.channels{display:grid;gap:12px}
+.ch{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:16px;background:rgba(11,11,13,.55);border:1px solid var(--line);text-decoration:none;min-width:0;transition:border-color .2s, transform .2s}
+a.ch:hover{border-color:var(--v2);transform:translateX(3px)}
+.ch .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(155,120,209,.14);color:var(--v2)}
+.ch .ico svg{width:20px;height:20px}
+.ch .t{min-width:0;flex:1}
+.ch .k{font-family:var(--f-display);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.ch .v{font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--fg);overflow-wrap:anywhere;user-select:all}
+.copy{flex:none;font-family:var(--f-display);font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.copy:hover{color:var(--fg);border-color:var(--v2)}
+.agenda-note{font-size:14px;color:var(--muted);margin-top:14px}
+@media (max-width:860px){.contact .grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:480px){.ch{flex-wrap:wrap;row-gap:10px}.ch .t{flex:1 1 calc(100% - 58px)}.ch .v{overflow-wrap:normal;font-size:15px}.copy{margin-left:58px}}
+
+/* Footer */
+footer{padding-block:56px 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer img{height:64px;width:auto}
+footer .meta{font-family:var(--f-display);font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;text-align:right;line-height:2}
+@media (max-width:560px){footer .meta{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Studio VU, inicio">
+      <img src="img/iso.webp" alt="" width="62" height="26">
+      <span>STUDIO <b>VU</b></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Cómo trabajamos</a>
+      <a class="btn btn-grad" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="glow a"></div><div class="glow b"></div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Estudio integral de marketing</p>
+        <h1>Marcas con <span class="g">dirección.</span></h1>
+        <p class="lead">Estrategia, creatividad, tecnología y análisis para construir marcas con identidad y negocios con objetivos claros.</p>
+        <div class="ctas">
+          <a class="btn btn-grad" href="#contacto">Conversemos sobre tu marca</a>
+          <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        </div>
+        <div class="tags" aria-label="Lo que integramos">
+          <span>Estrategia</span><span>Creatividad</span><span>Tecnología</span><span>Análisis</span>
+        </div>
+      </div>
+      <div class="mark"><img src="img/iso.webp" alt="Isotipo de Studio VU" width="880" height="368"></div>
+    </div>
+  </section>
+
+  <section class="block" id="nosotros">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Partimos de entender tu negocio.</h2>
+      </div>
+      <div class="text">
+        <p>Studio VU es un estudio integral de marketing que desarrolla soluciones independientes y combinables.</p>
+        <p>Partimos de comprender cada negocio para diseñar acciones coherentes con su identidad, sus públicos y sus objetivos.</p>
+        <div>
+          <p class="small">Trabajamos en tres modalidades:</p>
+          <div class="modes"><span>Proyectos puntuales</span><span>Gestión mensual</span><span>Consultoría</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="servicios">
+    <div class="wrap">
+      <div class="svc-head">
+        <div>
+          <p class="eyebrow">Servicios</p>
+          <h2>Seis áreas, una misma dirección.</h2>
+        </div>
+        <p>Los servicios pueden contratarse por separado o combinarse en una solución integral.</p>
+      </div>
+      <div class="svc">
+        <article><span class="code">BRA</span><h3>Branding &amp; Estrategia</h3><p>Identidad, posicionamiento y decisiones de marca con un propósito claro.</p></article>
+        <article><span class="code">SMM</span><h3>Social Media Management</h3><p>Redes sociales gestionadas con planificación, consistencia y objetivos.</p></article>
+        <article><span class="code">CON</span><h3>Contenido &amp; Creatividad</h3><p>Ideas y piezas que expresan la identidad de cada marca y acompañan su estrategia.</p></article>
+        <article><span class="code">PAI</span><h3>Paid Media</h3><p>Publicidad digital planificada para atraer audiencias relevantes y generar oportunidades.</p></article>
+        <article><span class="code">ANA</span><h3>Marketing Analytics &amp; Consulting</h3><p>Datos y criterio estratégico para tomar mejores decisiones.</p></article>
+        <article><span class="code">WEB</span><h3>Web &amp; E-commerce</h3><p>Experiencias digitales que comunican, conectan y facilitan la conversión.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="metodo">
+    <div class="wrap">
+      <div class="how-head">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2>Entender. Desarrollar. Impulsar.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="dot">01</div><h3 class="g">ENTENDER</h3><p>Reunión inicial, brief, diagnóstico, alcance y definición de objetivos.</p></div>
+        <div class="step"><div class="dot">02</div><h3 class="g">DESARROLLAR</h3><p>Propuesta, planificación, producción e implementación de entregables.</p></div>
+        <div class="step"><div class="dot">03</div><h3 class="g">IMPULSAR</h3><p>Seguimiento, evaluación de resultados y mejoras cuando el servicio lo contempla.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contacto">
+    <div class="wrap">
+      <div class="contact">
+        <div class="grid">
+          <div>
+            <p class="eyebrow">Próximo paso</p>
+            <h2>Conversemos sobre tu marca.</h2>
+            <p class="lead">Contanos el desafío que querés resolver y los objetivos que buscás alcanzar. A partir de ese diagnóstico diseñamos una propuesta a medida.</p>
+            <div class="ctas">
+              <a class="btn btn-grad" href="https://calendar.app.google/oHw4qqCc5GZouamj8" target="_blank" rel="noopener">Agendar diagnóstico gratuito</a>
+            </div>
+            <p class="agenda-note">Reunión virtual de 30 minutos, sin costo.</p>
+          </div>
+          <div class="channels">
+            <div class="ch">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span class="t"><span class="k">Email</span><br><span class="v" id="mail">studiovumkt@gmail.com</span></span>
+              <button class="copy" type="button" id="copyMail">Copiar</button>
+            </div>
+            <a class="ch" href="https://www.instagram.com/studiovu.mkt/" target="_blank" rel="noopener">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+              <span class="t"><span class="k">Instagram</span><br><span class="v">@studiovu.mkt</span></span>
+            </a>
+            <a class="ch" href="https://www.linkedin.com/company/studio-vumkt/" target="_blank" rel="noopener">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg></span>
+              <span class="t"><span class="k">LinkedIn</span><br><span class="v">Studio VU</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.webp" alt="Studio VU Marketing" width="116" height="64">
+    <div class="meta">Marcas con dirección.<br>© 2026 Studio VU</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function onScroll(){top.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  var btn=document.getElementById('copyMail'),mail=document.getElementById('mail');
+  btn.addEventListener('click',function(){
+    var txt=mail.textContent.trim();
+    function done(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar'},1800)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(mail);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seleccionado'}
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+
+</body>
+</html>
