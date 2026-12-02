@@ -81,6 +81,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .hero h1{font-weight:800;font-size:clamp(46px,7.4vw,92px);line-height:.98;letter-spacing:-.03em}
 .hero h1 .g{display:inline-block;padding-bottom:.08em}
+.hero h1 .w{padding-bottom:.08em}
 .hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--body);max-width:34ch;margin-top:28px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .hero .mark{position:relative}
@@ -162,6 +163,39 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 footer img{height:64px;width:auto}
 footer .meta{font-family:var(--f-display);font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;text-align:right;line-height:2}
 @media (max-width:560px){footer .meta{text-align:left}}
+
+/* ---------- Movimiento ---------- */
+@keyframes wordIn{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes breatheA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}}
+@keyframes breatheB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,-30px) scale(.9)}}
+.hero h1 .w{display:inline-block;animation:wordIn .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.12s}
+.hero h1 .w:nth-child(3){animation-delay:.26s}
+.hero .eyebrow{animation:fadeUp .7s ease both}
+.hero .lead{animation:fadeUp .8s .45s ease both}
+.hero .ctas{animation:fadeUp .8s .6s ease both}
+.hero .tags{animation:fadeUp .8s .75s ease both}
+.hero .mark{animation:fadeUp 1s .3s ease both}
+.g{background-size:200% 100%;animation:gradShift 8s ease-in-out infinite}
+.btn-grad{background-size:180% 100%;background-position:0% 50%;transition:transform .2s, box-shadow .2s, background-position .5s ease}
+.btn-grad:hover{background-position:100% 50%}
+.hero .glow.a{animation:breatheA 14s ease-in-out infinite}
+.hero .glow.b{animation:breatheB 17s ease-in-out infinite}
+/* Aparición al hacer scroll (solo si el script la activa) */
+.motion .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.motion .rv.in{opacity:1;transform:none}
+.motion .steps::before{transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+.motion .steps.in::before{transform:scaleX(1)}
+.motion .eyebrow.rv::before{width:0;transition:width .8s ease .3s}
+.motion .eyebrow.rv.in::before{width:28px}
+.step .dot{transition:transform .3s, box-shadow .3s}
+.step:hover .dot{transform:scale(1.08);box-shadow:0 0 0 6px rgba(155,120,209,.12)}
+.svc article{transition:background .3s, transform .3s}
+.svc article:hover{transform:translateY(-3px)}
+@media (max-width:760px){.motion .steps::before{transform:scaleY(0);transform-origin:top}.motion .steps.in::before{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.motion .rv{opacity:1;transform:none}.hero h1 .w{opacity:1}}
 </style>
 </head>
 <body>
@@ -187,7 +221,7 @@ footer .meta{font-family:var(--f-display);font-size:12px;letter-spacing:.3em;col
     <div class="wrap">
       <div>
         <p class="eyebrow">Estudio integral de marketing</p>
-        <h1>Marcas con <span class="g">dirección.</span></h1>
+        <h1><span class="w">Marcas</span> <span class="w">con</span> <span class="w"><span class="g">dirección.</span></span></h1>
         <p class="lead">Estrategia, creatividad, tecnología y análisis para construir marcas con identidad y negocios con objetivos claros.</p>
         <div class="ctas">
           <a class="btn btn-grad" href="#contacto" data-evento="click_cta_contacto" data-ubicacion="inicio">Conversemos sobre tu marca</a>
@@ -314,6 +348,23 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('[data-evento]'); if(!el||typeof gtag!=='function') return;
   gtag('event',el.getAttribute('data-evento'),{ubicacion:el.getAttribute('data-ubicacion')||'',texto:(el.textContent||'').trim().slice(0,60),transport_type:'beacon'});
 });
+</script>
+<script>
+/* Movimiento: aparición de elementos al hacer scroll */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel='section.block .eyebrow, section.block h2, .svc-head > p, .about .text > *, .svc article, .step, .contact, .channels .ch, .steps, footer .wrap';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el){ if(!el.classList.contains('steps')) el.classList.add('rv'); });
+  [['.svc article',.08],['.step',.15],['.channels .ch',.1],['.about .text > *',.1]].forEach(function(g){
+    [].slice.call(document.querySelectorAll(g[0])).forEach(function(el,i){ el.style.setProperty('--d',(i*g[1])+'s'); });
+  });
+  document.documentElement.classList.add('motion');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  els.forEach(function(el){ io.observe(el); });
+  /* Por las dudas: si algo quedó sin aparecer, se muestra igual */
+  setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('in'); }); },2500);
+})();
 </script>
 </body>
 </html>
